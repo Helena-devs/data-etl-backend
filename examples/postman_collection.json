@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Data ETL Backend",
+    "description": "API collection for the Data Processing & ETL Backend System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Ingest Batch",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"partner_api\",\n  \"records\": [\n    {\n      \"external_id\": \"ext-001\",\n      \"payload\": {\n        \"transaction_id\": \"TXN-1001\",\n        \"customer_id\": \"CUST-42\",\n        \"amount\": 149.99,\n        \"currency\": \"USD\",\n        \"category\": \"Electronics\",\n        \"transaction_date\": \"2025-06-01T10:30:00Z\",\n        \"status\": \"completed\"\n      }\n    }\n  ]\n}"
+        },
+        "url": "{{base_url}}/api/v1/ingest"
+      }
+    },
+    {
+      "name": "Get Processed Data",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/data?page=1&page_size=20",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "data"],
+          "query": [
+            {"key": "page", "value": "1"},
+            {"key": "page_size", "value": "20"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Analytics - Total by Category",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/analytics?query_type=total_by_category",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "analytics"],
+          "query": [{"key": "query_type", "value": "total_by_category"}]
+        }
+      }
+    },
+    {
+      "name": "Analytics - Top Customers",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/v1/analytics?query_type=top_customers&limit=10",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "analytics"],
+          "query": [
+            {"key": "query_type", "value": "top_customers"},
+            {"key": "limit", "value": "10"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Retry Failed Record",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/ingest/retry/1"
+      }
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:8000"}
+  ]
+}
